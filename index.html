@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Struktur Data</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: #f7f4ee;
+  color: #222;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 24px 48px;
+}
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 7vw, 2.4rem);
+  line-height: 1.2;
+  margin: 0 0 18px;
+}
+.anggota {
+  margin: 0 0 40px;
+  padding: 0 0 20px;
+  border-bottom: 2px solid #222;
+  list-style: none;
+  font-size: 0.95rem;
+}
+.anggota li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding: 4px 0;
+}
+.anggota span {
+  color: #666;
+  font-variant-numeric: tabular-nums;
+}
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.3rem;
+  margin: 0 0 8px;
+}
+.daftar {
+  list-style: none;
+  margin: 0 0 40px;
+  padding: 0;
+  counter-reset: no;
+}
+.daftar li {
+  counter-increment: no;
+  border-bottom: 1px solid #d9d4c7;
+}
+.daftar a {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 10px 8px;
+  color: #222;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.daftar a::before {
+  content: counter(no) ".";
+  flex: 0 0 34px;
+  color: #8a8271;
+}
+.daftar a::after {
+  content: "\203A";
+  margin-left: auto;
+  padding-left: 12px;
+  font-size: 1.4rem;
+  color: #b3ab98;
+}
+.daftar a:hover,
+.daftar a:active {
+  background: #ece7da;
+  color: #7a2e0e;
+}
+@media (max-width: 480px) {
+  .wrap {
+    padding: 32px 18px 36px;
+  }
+  .anggota li {
+    flex-direction: column;
+    padding: 6px 0;
+  }
+  .daftar a {
+    font-size: 1.02rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <h1>Struktur Data</h1>
+
+  <ul class="anggota">
+    <li>Faizatul Alvi Widda <span>250411100143</span></li>
+    <li>Najwa Ramadani Caniago <span>250411100150</span></li>
+    <li>Rayhan Firdaus Pratama <span>250411100127</span></li>
+  </ul>
+
+  <h2>Rangkuman</h2>
+  <ul class="daftar">
+    <li><a href="1.%20Stack.html">Stack</a></li>
+    <li><a href="2_Infix_Prefix_dan_Postfix.html">Infix, Prefix dan Postfix</a></li>
+    <li><a href="3_1_Sorting.html">Sorting 1</a></li>
+    <li><a href="3_2_Sorting.html">Sorting 2</a></li>
+    <li><a href="3_3_Sorting.html">Sorting 3</a></li>
+    <li><a href="4_Searching.html">Searching</a></li>
+    <li><a href="5_Hashing.html">Hashing</a></li>
+    <li><a href="6_Linked_List.html">Linked List</a></li>
+    <li><a href="7_Tree_Binary_Tree_&_Parsing.html">Tree Binary Tree Dan Parsing</a></li>
+    <li><a href="8_Graph_dan_Graph_Traversal.html">Graph dan Graph Traversal</a></li>
+  </ul>
+
+  <h2>Simulasi</h2>
+  <ul class="daftar">
+    <li><a href="sorting_simulasi.html">Simulasi Sorting</a></li>
+    <li><a href="searching_simulasi.html">Simulasi Searching</a></li>
+    <li><a href="hashing_simulasi.html">Simulasi Hashing</a></li>
+    <li><a href="binery_search_tree_Simulasi.html">Simulasi Binary Search Tree</a></li>
+  </ul>
+</div>
+
+</body>
+</html>

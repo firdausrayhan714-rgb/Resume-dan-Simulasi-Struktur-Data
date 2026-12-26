@@ -1,0 +1,31 @@
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Simulasi Sorting</title><style>:root{--bg:#fbfaf7;--fg:#1d2330;--mut:#5d6675;--ac:#2b6cb0;--hl:#f2b134;--ok:#2f9e6b;--bd:#d8d5cc;--bar:#9db4d1;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#161a22;--fg:#e8e6df;--mut:#9aa3b2;--ac:#4a86c8;--hl:#e0a030;--ok:#2f9e6b;--bd:#333a46;--bar:#46628a}}
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg);max-width:720px;margin:0 auto;padding:20px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.m{color:var(--mut);margin:6px 0}
+button,select,input{font:inherit;padding:6px 10px;border:1px solid var(--bd);border-radius:6px;background:transparent;color:inherit}
+button{cursor:pointer;background:var(--ac);color:#fff;border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:240px;padding-top:24px;margin:12px 0}
+.b{flex:1;background:var(--bar);border-radius:4px 4px 0 0;position:relative;min-height:6px}.b span{position:absolute;top:-21px;width:100%;text-align:center;font-size:13px}
+.h{background:var(--hl)}.o{background:var(--ok)}#msg{min-height:3em}</style><body><h1>Simulasi Sorting</h1>
+<details open style="border:1px solid var(--bd);border-radius:8px;padding:8px 16px;margin:10px 0"><summary><b>Cara mensimulasikan</b></summary><p><b>Cara kerja singkat</b></p><ul><li><b>Bubble</b>: bandingkan dua elemen bersebelahan, tukar kalau kiri lebih besar dari kanan. Tiap putaran, nilai terbesar berpindah ke ujung kanan.</li><li><b>Selection</b>: cari nilai terkecil di bagian yang belum urut, lalu taruh di posisi paling kiri bagian itu.</li><li><b>Insertion</b>: ambil elemen satu per satu, geser ke kiri sampai pas di bagian kiri yang sudah urut.</li><li><b>Quick</b>: pilih pivot (elemen paling kanan). Elemen lebih kecil dari pivot dipindah ke kiri, lalu pivot ditaruh di posisi akhirnya. Proses yang sama diulang untuk bagian kiri dan kanan pivot.</li></ul><p><b>Langkah memakai</b></p><ol><li>Pilih algoritma di dropdown.</li><li>Isi angka dipisah koma, maksimal 15, misalnya <code>5,2,9,1,7,3</code>.</li><li>Klik <b>Mulai</b>. Batang muncul sesuai nilai angkanya.</li><li>Klik <b>Next</b> untuk maju satu langkah dan <b>Prev</b> untuk mundur. <b>Play</b> menjalankan otomatis, klik lagi (tombolnya jadi Stop) untuk berhenti.</li><li>Setelah selesai, ganti algoritma, klik Mulai lagi dengan angka yang sama, lalu bandingkan jumlah langkah di pojok kanan bawah.</li></ol><p><b>Cara membaca tampilan</b></p><ul><li><b>Kuning</b>: dua batang yang sedang dibandingkan (di Quick, salah satunya pivot).</li><li><b>Hijau</b>: sudah di posisi akhir yang benar.</li><li><b>Biru</b>: belum diproses.</li><li>Kalimat di bawah batang menjelaskan apa yang terjadi di langkah itu, misalnya "Bandingkan 5 dan 2" atau "Tukar".</li><li>Teks "Langkah 3/40" menunjukkan posisimu dari seluruh langkah.</li></ul><p><b>Latihan</b></p><ol><li>Pilih Bubble Sort dengan <code>5,2,9,1,7,3</code>.</li><li>Klik Next sampai putaran pertama selesai. Susunannya harus menjadi 2,5,1,7,3,9, dan 9 berwarna hijau.</li><li>Ulangi dengan Selection Sort. Setelah putaran pertama, angka 1 (terkecil) berada di indeks 0.</li><li>Coba angka yang sudah urut, misalnya <code>1,2,3,4,5</code>, lalu amati bahwa tidak ada pertukaran.</li></ol></details>
+<p class=m>Pilih algoritma, isi angka (pisah koma, maks 15), lalu tekan Next atau Play. Kuning = sedang dibandingkan, hijau = sudah di posisi benar.</p>
+<div class=row><select id=alg aria-label=Algoritma><option value=bubble>Bubble Sort<option value=selection>Selection Sort<option value=insertion>Insertion Sort<option value=quick>Quick Sort</select><input id=inp value="5,2,9,1,7,3" size=18 aria-label=Angka><button id=go>Mulai</button></div>
+<div id=bars class=bars></div><p id=msg class=m></p>
+<div class=row><button id=prev>Prev</button><button id=next>Next</button><button id=play>Play</button><span id=cnt class=m></span></div>
+<script>
+let S=[],k=0,t=null;const $=id=>document.getElementById(id);
+function build(){const a=$('inp').value.split(',').map(Number).filter(x=>!isNaN(x)).slice(0,15),n=a.length,done=new Set();S=[];
+const rec=(hl,msg)=>S.push({a:[...a],hl,d:[...done],msg}),sw=(i,j)=>{[a[i],a[j]]=[a[j],a[i]]};
+rec([],'Array awal');
+switch($('alg').value){
+case'bubble':for(let i=0;i<n-1;i++){for(let j=0;j<n-i-1;j++){rec([j,j+1],`Bandingkan ${a[j]} dan ${a[j+1]}`);if(a[j]>a[j+1]){sw(j,j+1);rec([j,j+1],'Tukar')}}done.add(n-i-1);rec([],'Nilai terbesar sudah di posisinya')}break;
+case'selection':for(let i=0;i<n-1;i++){let m=i;for(let j=i+1;j<n;j++){rec([m,j],`Cari terkecil: ${a[j]} vs ${a[m]}`);if(a[j]<a[m])m=j}sw(i,m);done.add(i);rec([i,m],`Nilai terkecil ditaruh di indeks ${i}`)}break;
+case'insertion':done.add(0);for(let i=1;i<n;i++){for(let j=i;j>0&&a[j-1]>a[j];j--){rec([j-1,j],`${a[j-1]} > ${a[j]}, tukar`);sw(j-1,j)}for(let x=0;x<=i;x++)done.add(x);rec([i],`Bagian kiri sampai indeks ${i} sudah urut`)}break;
+case'quick':{const q=(lo,hi)=>{if(lo>=hi){if(lo==hi)done.add(lo);return}const p=a[hi];let i=lo;for(let j=lo;j<hi;j++){rec([j,hi],`Bandingkan ${a[j]} dengan pivot ${p}`);if(a[j]<p){sw(i,j);i++}}sw(i,hi);done.add(i);rec([i],`Pivot ${p} sudah di posisi akhir`);q(lo,i-1);q(i+1,hi)};q(0,n-1)}}
+for(let i=0;i<n;i++)done.add(i);rec([],'Selesai, array sudah urut');k=0;show()}
+function show(){const s=S[k],mx=Math.max(...s.a,1);$('bars').innerHTML=s.a.map((v,i)=>`<div class="b ${s.hl.includes(i)?'h':s.d.includes(i)?'o':''}" style="height:${Math.max(v,0)/mx*100}%"><span>${v}</span></div>`).join('');$('msg').textContent=s.msg;$('cnt').textContent=`Langkah ${k+1}/${S.length}`}
+function stop(){clearInterval(t);t=null;$('play').textContent='Play'}
+$('next').onclick=()=>{if(k<S.length-1){k++;show()}};$('prev').onclick=()=>{if(k>0){k--;show()}};
+$('play').onclick=()=>{if(t)return stop();$('play').textContent='Stop';t=setInterval(()=>{if(k<S.length-1){k++;show()}else stop()},600)};
+$('go').onclick=()=>{stop();build()};build();
+</script>

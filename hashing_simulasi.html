@@ -1,0 +1,29 @@
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Simulasi Hashing</title><style>:root{--bg:#fbfaf7;--fg:#1d2330;--mut:#5d6675;--ac:#2b6cb0;--hl:#f2b134;--ok:#2f9e6b;--bd:#d8d5cc;--bar:#9db4d1;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#161a22;--fg:#e8e6df;--mut:#9aa3b2;--ac:#4a86c8;--hl:#e0a030;--ok:#2f9e6b;--bd:#333a46;--bar:#46628a}}
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg);max-width:720px;margin:0 auto;padding:20px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.m{color:var(--mut);margin:6px 0}
+button,select,input{font:inherit;padding:6px 10px;border:1px solid var(--bd);border-radius:6px;background:transparent;color:inherit}
+button{cursor:pointer;background:var(--ac);color:#fff;border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:240px;padding-top:24px;margin:12px 0}
+.b{flex:1;background:var(--bar);border-radius:4px 4px 0 0;position:relative;min-height:6px}.b span{position:absolute;top:-21px;width:100%;text-align:center;font-size:13px}
+.h{background:var(--hl)}.o{background:var(--ok)}#msg{min-height:3em}</style><body><h1>Simulasi Hashing</h1>
+<details open style="border:1px solid var(--bd);border-radius:8px;padding:8px 16px;margin:10px 0"><summary><b>Cara mensimulasikan</b></summary><p><b>Cara kerja singkat</b></p><ul><li>Fungsi hash: <code>h(key) = key mod ukuran tabel</code>. Hasilnya adalah nomor slot tempat key disimpan.</li><li><b>Collision</b> terjadi kalau dua key mendapat slot yang sama.</li><li><b>Linear Probing</b>: kalau slot terisi, coba slot berikutnya (<code>(i+1) mod ukuran</code>) sampai ada yang kosong. Setelah slot terakhir, kembali ke slot 0.</li><li><b>Chaining</b>: tiap slot menyimpan daftar, jadi key yang bertabrakan disambung di slot yang sama.</li></ul><p><b>Langkah memakai</b></p><ol><li>Pilih ukuran tabel dan metode. Mengganti salah satunya mengosongkan tabel.</li><li>Ketik key (angka bulat) lalu klik <b>Tambah</b>.</li><li>Baca pesan di bawah kolom input. Isinya perhitungan <code>mod</code>, collision yang terjadi, dan slot akhir.</li><li>Klik <b>Cari</b> untuk mencari key. Pesan menunjukkan slot mana saja yang dilewati.</li></ol><p><b>Cara membaca tampilan</b></p><ul><li>Baris <b>kuning</b>: slot terakhir yang disimpan atau ditemukan.</li><li>Kolom kiri adalah nomor slot, kolom kanan isinya. Di Chaining, isinya berbentuk 15 → 22 → 8.</li><li>Slot kosong berarti belum ada key yang masuk ke sana.</li></ul><p><b>Latihan</b></p><ol><li>Ukuran 7, Linear Probing. Tambah <code>15</code>: 15 mod 7 = 1, masuk slot 1.</li><li>Tambah <code>22</code>: hasilnya juga 1 (collision), maka pindah ke slot 2. Tambah <code>8</code>: slot 1 dan 2 terisi, masuk slot 3.</li><li>Klik Cari <code>8</code>. Pesan menunjukkan pengecekan slot 1, slot 2, lalu ketemu di slot 3.</li><li>Ganti ke Chaining dan masukkan ketiganya lagi. Slot 1 berisi 15 → 22 → 8.</li><li>Ukuran 5, Linear Probing: tambah <code>4</code> lalu <code>9</code>. Key 9 masuk slot 0, karena setelah slot 4 posisi kembali ke awal.</li></ol></details>
+<style>table{border-collapse:collapse;width:100%;max-width:420px}td{border:1px solid var(--bd);padding:6px 12px}td:first-child{width:60px;color:var(--mut)}tr.h td{background:var(--hl);color:#000}</style>
+<p class=m>Fungsi hash: key mod ukuran tabel. Coba masukkan 15, 22, 8 di tabel ukuran 7 untuk lihat collision.</p>
+<div class=row><label>Ukuran <select id=size><option>5<option selected>7<option>10<option>11</select></label><select id=mode aria-label=Metode><option value=p>Linear Probing<option value=c>Chaining</select><button id=rs>Reset</button></div>
+<div class=row><input id=key type=number placeholder="key" style="width:110px" aria-label=Key><button id=add>Tambah</button><button id=find>Cari</button></div>
+<p id=msg class=m style="min-height:3em"></p><table><tbody id=tb></tbody></table>
+<script>
+let m=7,mode='p',T=[],hl=-1;const $=id=>document.getElementById(id);
+function reset(){m=+$('size').value;mode=$('mode').value;T=Array.from({length:m},()=>mode=='p'?null:[]);hl=-1;$('msg').textContent='Tabel kosong. Masukkan key.';draw()}
+function draw(){$('tb').innerHTML=T.map((v,i)=>`<tr class="${i==hl?'h':''}"><td>${i}</td><td>${mode=='p'?(v===null?'':v):v.join(' → ')}</td></tr>`).join('')}
+function key(){const v=parseInt($('key').value);if(isNaN(v)){$('msg').textContent='Isi key dengan angka bulat.';return null}return v}
+$('add').onclick=()=>{const v=key();if(v===null)return;let i=((v%m)+m)%m,s=`h(${v}) = ${v} mod ${m} = ${i}`;
+if(mode=='p'){let c=0;while(T[i]!==null&&c<m){s+=`. Slot ${i} terisi (${T[i]}), coba slot ${(i+1)%m}`;i=(i+1)%m;c++}if(c==m){$('msg').textContent=s+'. Tabel penuh!';return}T[i]=v}
+else if(T[i].length){s+=`. Collision dengan ${T[i].join(', ')}, disambung di chain`;T[i].push(v)}else T[i].push(v);
+hl=i;$('msg').textContent=s+`. Disimpan di slot ${i}`;draw();$('key').value='';$('key').focus()};
+$('find').onclick=()=>{const v=key();if(v===null)return;let i=((v%m)+m)%m,s=`h(${v}) = ${v} mod ${m} = ${i}`,ok=false;
+if(mode=='p'){let c=0;while(T[i]!==null&&T[i]!==v&&c<m){s+=`. Slot ${i} bukan ${v}, lanjut ke ${(i+1)%m}`;i=(i+1)%m;c++}ok=c<m&&T[i]===v}else ok=T[i].includes(v);
+hl=ok?i:-1;$('msg').textContent=s+(ok?`. Ketemu di slot ${i}`:`. ${v} tidak ditemukan`);draw()};
+$('rs').onclick=reset;$('size').onchange=reset;$('mode').onchange=reset;reset();
+</script>

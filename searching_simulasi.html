@@ -1,0 +1,29 @@
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Simulasi Searching</title><style>:root{--bg:#fbfaf7;--fg:#1d2330;--mut:#5d6675;--ac:#2b6cb0;--hl:#f2b134;--ok:#2f9e6b;--bd:#d8d5cc;--bar:#9db4d1;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#161a22;--fg:#e8e6df;--mut:#9aa3b2;--ac:#4a86c8;--hl:#e0a030;--ok:#2f9e6b;--bd:#333a46;--bar:#46628a}}
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg);max-width:720px;margin:0 auto;padding:20px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.m{color:var(--mut);margin:6px 0}
+button,select,input{font:inherit;padding:6px 10px;border:1px solid var(--bd);border-radius:6px;background:transparent;color:inherit}
+button{cursor:pointer;background:var(--ac);color:#fff;border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:240px;padding-top:24px;margin:12px 0}
+.b{flex:1;background:var(--bar);border-radius:4px 4px 0 0;position:relative;min-height:6px}.b span{position:absolute;top:-21px;width:100%;text-align:center;font-size:13px}
+.h{background:var(--hl)}.o{background:var(--ok)}#msg{min-height:3em}</style><body><h1>Simulasi Searching</h1>
+<details open style="border:1px solid var(--bd);border-radius:8px;padding:8px 16px;margin:10px 0"><summary><b>Cara mensimulasikan</b></summary><p><b>Cara kerja singkat</b></p><ul><li><b>Linear Search</b>: cek dari indeks 0, satu per satu, sampai ketemu atau array habis. Array tidak perlu urut.</li><li><b>Binary Search</b>: array harus urut (halaman ini mengurutkannya otomatis). Cek elemen tengah, <code>mid = (lo+hi)/2</code> dibulatkan ke bawah. Kalau nilainya lebih kecil dari yang dicari, buang bagian kiri (<code>lo = mid+1</code>). Kalau lebih besar, buang bagian kanan (<code>hi = mid-1</code>). Ulangi sampai ketemu atau <code>lo &gt; hi</code>.</li></ul><p><b>Langkah memakai</b></p><ol><li>Pilih Linear atau Binary di dropdown.</li><li>Isi array (pisah koma, maksimal 12) dan angka yang dicari.</li><li>Klik <b>Mulai</b>.</li><li>Klik <b>Next</b> atau <b>Play</b> untuk melihat tiap pengecekan. <b>Prev</b> untuk mundur.</li></ol><p><b>Cara membaca tampilan</b></p><ul><li><b>Kuning</b>: indeks yang sedang dicek.</li><li><b>Hijau</b>: angka ketemu.</li><li><b>Redup</b>: sudah di luar rentang pencarian (hanya terlihat di Binary).</li><li>Angka kecil di bawah tiap kotak adalah indeksnya.</li><li>Kalimat di bawah kotak menampilkan nilai <code>lo</code>, <code>hi</code>, <code>mid</code> dan keputusan berikutnya.</li></ul><p><b>Latihan</b></p><ol><li>Pakai array bawaan dan cari <code>25</code>. Linear butuh 6 pengecekan (indeks 0 sampai 5), Binary hanya 2 (indeks 3 lalu 5).</li><li>Cari <code>10</code> (tidak ada). Linear mengecek semua 8 elemen, Binary berhenti setelah 3 pengecekan dan menampilkan "tidak ada di array".</li><li>Coba array tak urut, misalnya <code>9,3,7,1</code>. Perhatikan Binary mengurutkannya dulu, sedangkan Linear tidak.</li></ol></details>
+<style>.cells{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}.c{width:48px;padding:8px 0 2px;text-align:center;border:2px solid var(--bd);border-radius:6px}.c small{display:block;color:var(--mut);font-size:12px}.c.out{opacity:.3}.c.h{background:var(--hl);color:#000}.c.h small{color:#000}.c.ok{background:var(--ok);color:#fff}.c.ok small{color:#fff}</style>
+<p class=m>Isi array dan angka yang dicari. Binary Search otomatis mengurutkan array dulu. Sel redup = di luar rentang pencarian.</p>
+<div class=row><select id=alg aria-label=Algoritma><option value=lin>Linear Search<option value=bin>Binary Search</select><input id=inp value="3,8,12,17,21,25,30,42" size=20 aria-label=Array><input id=tgt type=number value=25 style="width:80px" aria-label=Dicari><button id=go>Mulai</button></div>
+<div id=bars class=cells></div><p id=msg class=m></p>
+<div class=row><button id=prev>Prev</button><button id=next>Next</button><button id=play>Play</button><span id=cnt class=m></span></div>
+<script>
+let S=[],k=0,t=null;const $=id=>document.getElementById(id);
+function build(){const a=$('inp').value.split(',').map(Number).filter(x=>!isNaN(x)).slice(0,12),x=Number($('tgt').value),bin=$('alg').value=='bin';if(bin)a.sort((p,q)=>p-q);S=[];
+const rec=(h,lo,hi,msg,f)=>S.push({a,h,lo,hi,msg,f});let found=false;
+rec(-1,0,a.length-1,bin?'Array diurutkan dulu (syarat binary search)':'Cek satu per satu dari indeks 0');
+if(!bin){for(let i=0;i<a.length;i++){const f=a[i]==x;rec(i,0,a.length-1,f?`${a[i]} = ${x}, ketemu di indeks ${i}`:`${a[i]} ≠ ${x}, lanjut`,f);if(f){found=true;break}}}
+else{let lo=0,hi=a.length-1;while(lo<=hi){const m=(lo+hi)>>1,f=a[m]==x;rec(m,lo,hi,`lo=${lo}, hi=${hi}, mid=${m} → ${a[m]}`+(f?` = ${x}, ketemu!`:a[m]<x?` < ${x}, cari di kanan`:` > ${x}, cari di kiri`),f);if(f){found=true;break}if(a[m]<x)lo=m+1;else hi=m-1}}
+if(!found)rec(-1,0,-1,`${x} tidak ada di array`);k=0;show()}
+function show(){const s=S[k];$('bars').innerHTML=s.a.map((v,i)=>`<div class="c ${i<s.lo||i>s.hi?'out':''} ${i==s.h?(s.f?'ok':'h'):''}">${v}<small>${i}</small></div>`).join('');$('msg').textContent=s.msg;$('cnt').textContent=`Langkah ${k+1}/${S.length}`}
+function stop(){clearInterval(t);t=null;$('play').textContent='Play'}
+$('next').onclick=()=>{if(k<S.length-1){k++;show()}};$('prev').onclick=()=>{if(k>0){k--;show()}};
+$('play').onclick=()=>{if(t)return stop();$('play').textContent='Stop';t=setInterval(()=>{if(k<S.length-1){k++;show()}else stop()},800)};
+$('go').onclick=()=>{stop();build()};build();
+</script>
